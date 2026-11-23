@@ -5,8 +5,8 @@ default:
     - sleep 5
 
 variables:
-  TAG: wrynose
-  ORG: qualcomm-linux
+  TAG: qli-mirrors-release-fallback
+  ORG: ricardosalveti
   REPO: meta-qcom
   KUBERNETES_CPU_REQUEST: 60
   KUBERNETES_MEMORY_REQUEST: 128G
@@ -23,13 +23,16 @@ build-x86:
   script:
     - ARCH="x86"
     - docker build -t clo-release-worker .
-    - docker run clo-release-worker \
-         --tag ${TAG} \
-         --machine ${MACHINE} \
-         --distro ${DISTRO} \
-         --org ${ORG} \
-         --repo ${REPO} \
-         --arch ${ARCH} \
-         --art-url "$ART_PLAT_URL" \
-         --art-user "$ART_PLAT_USER" \
-         --art-pass "$ART_PLAT_PASS"
+    - >
+      docker run clo-release-worker
+      --tag ${TAG}
+      --machine ${MACHINE}
+      --distro ${DISTRO}
+      --org ${ORG}
+      --repo ${REPO}
+      --arch ${ARCH}
+      --mirror-path main
+      --art-url "$ART_PLAT_URL"
+      --art-user "$ART_PLAT_USER"
+      --art-pass "$ART_PLAT_PASS"
+      --upload-downloads

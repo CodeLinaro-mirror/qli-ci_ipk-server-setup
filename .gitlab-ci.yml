@@ -5,8 +5,8 @@ default:
     - sleep 5
 
 variables:
-  TAG: qli-mirrors-release-fallback
-  ORG: ricardosalveti
+  TAG: master
+  ORG: qualcomm-linux
   REPO: meta-qcom
   KUBERNETES_CPU_REQUEST: 60
   KUBERNETES_MEMORY_REQUEST: 128G

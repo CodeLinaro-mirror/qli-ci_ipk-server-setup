@@ -66,6 +66,6 @@ WORKDIR $USER_HOME
 ENV PATH="$USER_HOME/scripts:$PATH"
 
 # Copy notice generation script
-RUN git clone https://git.codelinaro.org/clo/le/qcom-notice.git -b modularize-script scripts
+RUN git clone https://git.codelinaro.org/clo/le/qcom-notice.git -b master scripts
 
 ENTRYPOINT ["/bin/bash", "sync_build_kas.sh"]

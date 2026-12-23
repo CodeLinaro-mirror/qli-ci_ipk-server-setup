@@ -9,7 +9,7 @@ stages:
   - build-phase2
 
 variables:
-  TAG: qli-2.2-rc1
+  TAG: qli-2.2
   ORG: qualcomm-linux
   REPO: meta-qcom
   KUBERNETES_CPU_REQUEST: 60
@@ -30,6 +30,9 @@ variables:
       --org ${ORG}
       --repo ${REPO}
       --arch ${ARCH}
+      --upload-image
+      --upload-rpm
+      --upload-sdk
 
 build-x86-phase1:
   extends: .build-x86
@@ -94,3 +97,7 @@ build-arm64:
       --repo ${REPO}
       --arch ${ARCH}
       --mirror-path wrynose
+      --upload-image
+      --upload-rpm
+      --upload-sdk
+      --upload-downloads

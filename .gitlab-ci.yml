@@ -33,6 +33,9 @@ variables:
       --upload-image
       --upload-rpm
       --upload-sdk
+      --art-url "$ART_PLAT_URL" 
+      --art-user "$ART_PLAT_USER" 
+      --art-pass "$ART_PLAT_PASS"
 
 build-x86-phase1:
   extends: .build-x86
@@ -101,3 +104,6 @@ build-arm64:
       --upload-rpm
       --upload-sdk
       --upload-downloads
+      --art-url "$ART_PLAT_URL" 
+      --art-user "$ART_PLAT_USER" 
+      --art-pass "$ART_PLAT_PASS"
